@@ -67,218 +67,26 @@
             color: #854d0e;
             border: 1px solid #fde047;
         }
-
-        /* ANIMASI LAYAR LOGIN KEREN */
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        @keyframes blobFloat1 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(45px, -55px) scale(1.12); }
-            66% { transform: translate(-30px, 30px) scale(0.92); }
-        }
-        @keyframes blobFloat2 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(-50px, 40px) scale(1.1); }
-            66% { transform: translate(35px, -35px) scale(0.95); }
-        }
-        @keyframes logoFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
-        }
-        @keyframes pulseRing {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            70% { transform: scale(1.22); opacity: 0; }
-            100% { transform: scale(1.22); opacity: 0; }
-        }
-        @keyframes cardEntrance {
-            0% { opacity: 0; transform: translateY(24px) scale(0.97); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes scanBeam {
-            0% { top: 0%; opacity: 0; }
-            15% { opacity: 0.8; }
-            85% { opacity: 0.8; }
-            100% { top: 100%; opacity: 0; }
-        }
-        @keyframes gridMove {
-            0% { background-position: 0 0; }
-            100% { background-position: 40px 40px; }
-        }
-
-        .login-bg-animated {
-            background: linear-gradient(-45deg, #020617, #0f172a, #064e3b, #1e1b4b, #0f172a);
-            background-size: 400% 400%;
-            animation: gradientShift 16s ease infinite;
-        }
-        .login-grid-overlay {
-            background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
-            background-size: 40px 40px;
-            animation: gridMove 8s linear infinite;
-        }
-        .animate-blob-1 {
-            animation: blobFloat1 12s ease-in-out infinite;
-        }
-        .animate-blob-2 {
-            animation: blobFloat2 15s ease-in-out infinite;
-        }
-        .animate-logo-float {
-            animation: logoFloat 4s ease-in-out infinite;
-        }
-        .animate-pulse-ring {
-            animation: pulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-        }
-        .animate-card-enter {
-            animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .animate-scan-beam {
-            animation: scanBeam 3.5s ease-in-out infinite;
-        }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- HALAMAN LOGIN FULLSCREEN DENGAN ANIMASI & LOGO INSTANSI -->
-    <section id="loginScreen" class="fixed inset-0 z-[99999] login-bg-animated flex items-center justify-center p-4 overflow-y-auto">
-        <!-- Grid & Ornamen Cahaya Bergerak -->
-        <div class="absolute inset-0 login-grid-overlay pointer-events-none"></div>
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl animate-blob-1 pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-24 w-[28rem] h-[28rem] bg-indigo-500/25 rounded-full blur-3xl animate-blob-2 pointer-events-none"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <!-- Kartu Login Glassmorphism -->
-        <div class="relative z-10 w-full max-w-md animate-card-enter my-auto">
-            <div class="relative overflow-hidden rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-white/15 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)] p-6 sm:p-8 text-white">
-                <!-- Garis Cahaya Halus di Atas Kartu -->
-                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400"></div>
-
-                <!-- Logo Instansi + Animasi Melayang & Pulse -->
-                <div class="flex flex-col items-center text-center">
-                    <div class="relative mb-4">
-                        <div class="absolute inset-0 rounded-2xl bg-emerald-400/30 animate-pulse-ring"></div>
-                        <div class="relative w-20 h-24 rounded-2xl bg-white p-1.5 border-2 border-emerald-300/70 shadow-xl flex items-center justify-center overflow-hidden animate-logo-float">
-                            <div class="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-scan-beam pointer-events-none"></div>
-                            <svg viewBox="0 0 220 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                                <polygon points="110,8 212,84 176,226 44,226 8,84" fill="#ffffff" stroke="#1e1b6b" stroke-width="9" stroke-linejoin="round"/>
-                                <polygon points="110,16 203,87 170,219 50,219 17,87" fill="#ffffff" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/>
-                                <path d="M92,175 C62,145 58,92 84,54" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M84,174 C50,148 44,102 64,66" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>
-                                <path d="M76,173 C38,152 30,115 44,82" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
-                                <ellipse cx="76" cy="72" rx="4" ry="9" transform="rotate(-20 76 72)" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                                <circle cx="80" cy="64" r="3.5" fill="#dc2626"/>
-                                <ellipse cx="64" cy="96" rx="4.5" ry="10" transform="rotate(-18 64 96)" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                                <circle cx="71" cy="92" r="3.5" fill="#dc2626"/>
-                                <ellipse cx="52" cy="112" rx="4.5" ry="10" transform="rotate(-15 52 112)" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                                <circle cx="62" cy="122" r="3.5" fill="#dc2626"/>
-                                <ellipse cx="42" cy="134" rx="4.5" ry="9.5" transform="rotate(-12 42 134)" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
-                                <circle cx="55" cy="144" r="3.5" fill="#dc2626"/>
-                                <circle cx="66" cy="154" r="3.5" fill="#dc2626"/>
-                                <path d="M128,175 C162,152 174,105 144,46" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-                                <g fill="#facc15" stroke="#1e293b" stroke-width="1.4">
-                                    <ellipse cx="144" cy="52" rx="4" ry="8" transform="rotate(-25 144 52)"/>
-                                    <ellipse cx="151" cy="64" rx="4.5" ry="8.5" transform="rotate(20 151 64)"/>
-                                    <ellipse cx="146" cy="74" rx="4.5" ry="8.5" transform="rotate(-25 146 74)"/>
-                                    <ellipse cx="156" cy="86" rx="4.5" ry="9" transform="rotate(22 156 86)"/>
-                                    <ellipse cx="150" cy="97" rx="4.5" ry="9" transform="rotate(-25 150 97)"/>
-                                    <ellipse cx="160" cy="110" rx="4.5" ry="9" transform="rotate(22 160 110)"/>
-                                    <ellipse cx="153" cy="121" rx="4.5" ry="9" transform="rotate(-25 153 121)"/>
-                                    <ellipse cx="160" cy="133" rx="4.5" ry="9" transform="rotate(22 160 133)"/>
-                                    <ellipse cx="152" cy="144" rx="4.5" ry="8.5" transform="rotate(-25 152 144)"/>
-                                    <ellipse cx="154" cy="155" rx="4.5" ry="8.5" transform="rotate(20 154 155)"/>
-                                    <ellipse cx="144" cy="164" rx="4.5" ry="8" transform="rotate(-22 144 164)"/>
-                                </g>
-                                <path d="M110,58 L138,76 L133,156 L110,174 L87,156 L82,76 Z" fill="#18181b" stroke="#18181b" stroke-width="2" stroke-linejoin="round"/>
-                                <path d="M110,74 C115,92 115,118 111,134 L109,134 C105,118 105,92 110,74 Z" fill="#ffffff"/>
-                                <path d="M106,134 L115,134 L114,148 C113,156 104,160 95,158 L98,149 C103,150 106,147 106,142 Z" fill="#facc15"/>
-                                <path d="M46,166 L76,174 L76,204 L46,196 L56,181 Z" fill="#b91c1c" stroke="#18181b" stroke-width="2" stroke-linejoin="round"/>
-                                <path d="M174,166 L144,174 L144,204 L174,196 L164,181 Z" fill="#b91c1c" stroke="#18181b" stroke-width="2" stroke-linejoin="round"/>
-                                <path d="M74,172 Q110,164 146,172 L146,202 Q110,194 74,202 Z" fill="#dc2626" stroke="#18181b" stroke-width="2.2" stroke-linejoin="round"/>
-                                <text x="110" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="18" letter-spacing="1" fill="#ffffff">SELIDAH</text>
-                            </svg>
-                        </div>
-                    </div>
-
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-extrabold uppercase tracking-widest text-emerald-300">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                        Pemerintah Kabupaten Barito Kuala
-                    </span>
-                    <h2 class="text-lg sm:text-xl font-black tracking-tight text-white mt-2.5">
-                        SISTEM MONITORING RUP &amp; SIRUP
-                    </h2>
-                    <p class="text-xs text-slate-300 mt-1">
-                        Sekretariat Daerah • Bagian Pengadaan Barang &amp; Jasa
-                    </p>
-                </div>
-
-                <!-- Status Koneksi Database -->
-                <div class="mt-5 rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 flex items-center justify-between text-[11px]">
-                    <span class="text-slate-400 flex items-center gap-1.5">
-                        <i class="fa-solid fa-database text-emerald-400"></i> Status Server:
-                    </span>
-                    <span id="loginStatusBadge" class="font-bold text-emerald-300">Memeriksa koneksi...</span>
-                </div>
-
-                <!-- Form Login Admin -->
-                <form id="cloudLogin" onsubmit="loginCloud(event)" class="mt-5 space-y-4">
-                    <div>
-                        <label for="cloudEmail" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                            Email Administrator
-                        </label>
-                        <div class="relative">
-                            <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input id="cloudEmail" type="email" required placeholder="Masukkan email admin..."
-                                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/60 border border-white/15 text-xs sm:text-sm font-medium text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/25 transition">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="cloudPassword" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                            Kata Sandi (Password)
-                        </label>
-                        <div class="relative">
-                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input id="cloudPassword" type="password" required placeholder="Masukkan password admin..."
-                                class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-950/60 border border-white/15 text-xs sm:text-sm font-medium text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/25 transition">
-                            <button type="button" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password"
-                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1">
-                                <i id="eyeIcon" class="fa-solid fa-eye"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <button id="loginSubmitBtn" type="submit"
-                        class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-emerald-950/50 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]">
-                        <i class="fa-solid fa-right-to-bracket"></i>
-                        <span>MASUK KE DASHBOARD RUP</span>
-                    </button>
-                </form>
-
-                <div class="mt-6 pt-4 border-t border-white/10 text-center text-[10px] text-slate-400">
-                    Jalan Pangeran Antasari No. 1 Marabahan 70511 • Copyright &copy; REEZZ 2026
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WORKSPACE UTAMA (HANYA MUNCUL SETELAH LOGIN BERHASIL) -->
-    <div id="appWorkspace" class="flex-1 flex flex-col hidden">
-        <!-- BAR STATUS & LOGOUT MINIMALIS DI ATAS -->
+    <!-- WORKSPACE UTAMA -->
+    <div id="appWorkspace" class="flex-1 flex flex-col">
+        <!-- BAR STATUS PREVIEW -->
         <div id="cloudPanel" class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md text-white border-b border-slate-800 px-4 py-2">
             <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <strong class="text-slate-200">Database RUP</strong>
+                    <strong class="text-slate-200">Mode Preview Interaktif RUP</strong>
                     <span class="text-slate-500">—</span>
-                    <span id="cloudStatus" class="text-emerald-300 font-semibold">Online • data tersinkron</span>
+                    <span id="cloudStatus" class="text-emerald-300 font-semibold">Aktif • Penyimpanan lokal &amp; arsip siap digunakan</span>
                 </div>
-                <button id="cloudLogout" type="button" onclick="logoutCloud()"
-                    class="px-3 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-right-from-bracket"></i> Logout
-                </button>
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 font-semibold text-[11px]">
+                        Barito Kuala
+                    </span>
+                </div>
             </div>
         </div>
 
@@ -359,7 +167,7 @@
                             <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                                 Tanggal Rekap
                             </label>
-                            <input id="docDateInput" type="text" onchange="saveState()"
+                            <input id="docDateInput" type="text" onchange="saveState(); renderTable();"
                                 value="25 November 2026"
                                 class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-1.5 text-xs font-semibold text-white focus:outline-none focus:border-emerald-400">
                         </div>
@@ -407,35 +215,35 @@
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
                 <div class="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full xl:w-auto">
                     <button type="button" onclick="openScanModal(null, 'BOTH')"
-                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5">
-                        <i class="fa-solid fa-camera"></i> Upload Screenshot SIRUP (Penyedia &amp; Swakelola)
+                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-paste"></i> Tempel Data SIRUP (Penyedia &amp; Swakelola)
                     </button>
                     <button type="button" onclick="openAddSkpdModal()"
-                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5">
+                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-plus"></i> Tambah SKPD
                     </button>
                     <button type="button" onclick="openImportModal()"
-                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5">
+                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-file-import"></i> Import Excel
                     </button>
                     <button type="button" onclick="exportToExcel()"
-                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5">
+                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-file-excel text-emerald-400"></i> Export Excel (.xlsx)
                     </button>
                     <button type="button" onclick="exportToPdf()"
-                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5">
+                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-file-pdf"></i> Export PDF
                     </button>
                     <button type="button" onclick="resetDefaultData()"
-                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center sm:justify-start gap-1.5">
-                        <i class="fa-solid fa-rotate-left"></i> Reset Awal
+                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Contoh Awal
                     </button>
                     <button type="button" onclick="deleteAllSkpd()"
-                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5">
+                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-trash-can"></i> Hapus Semua SKPD
                     </button>
                     <button type="button" onclick="openYearlyArchiveModal()"
-                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5">
+                        class="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-calendar-days"></i> Rekap Pertahun &amp; Arsip
                     </button>
                 </div>
@@ -495,15 +303,15 @@
         </footer>
     </div>
 
-    <!-- MODAL UPLOAD SCREENSHOT PENYEDIA & SWAKELOLA -->
+    <!-- MODAL TEMPEL DATA SIRUP PENYEDIA & SWAKELOLA -->
     <div id="scanModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl overflow-hidden my-auto">
             <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
                 <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
-                    <i class="fa-solid fa-camera-retro text-blue-400"></i>
-                    <span>Upload Screenshot Rekap SIRUP — Paket Penyedia &amp; Paket Swakelola</span>
+                    <i class="fa-solid fa-table-list text-blue-400"></i>
+                    <span>Tempel Data Rekap SIRUP — Paket Penyedia &amp; Paket Swakelola</span>
                 </h3>
-                <button type="button" onclick="closeScanModal()" class="text-slate-300 hover:text-white text-lg p-1">
+                <button type="button" onclick="closeScanModal()" class="text-slate-300 hover:text-white text-lg p-1 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -518,56 +326,92 @@
                             class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600">
                         </select>
                         <div id="scanSkpdSubSummary" class="mt-2 text-[11px] text-slate-600 bg-white border border-slate-200 rounded-xl px-3 py-2">
-                            Silakan pilih SKPD untuk melihat nilai awal dan hasil screenshot.
+                            Silakan pilih SKPD untuk melihat nilai awal dan hasil tempel tabel.
                         </div>
                     </div>
 
                     <div class="lg:col-span-7 flex flex-wrap gap-2 justify-start lg:justify-end">
                         <button type="button" onclick="simulateScan('PENYEDIA')"
-                            class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> Simulasi Screenshot Penyedia
+                            class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition cursor-pointer">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Contoh Tabel Penyedia
                         </button>
                         <button type="button" onclick="simulateScan('SWAKELOLA')"
-                            class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> Simulasi Screenshot Swakelola
+                            class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Contoh Tabel Swakelola
                         </button>
                         <button type="button" onclick="applyScanResult('BOTH')"
-                            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition">
+                            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition cursor-pointer">
                             <i class="fa-solid fa-check-double"></i> Terapkan Keduanya ke SKPD
                         </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- TABEL TEMPEL 1: RUP PENYEDIA -->
                     <div id="sectionPenyedia" class="rounded-2xl border-2 border-blue-200 bg-blue-50/30 p-4 space-y-3">
                         <div class="flex items-center justify-between border-b border-blue-200 pb-2">
                             <div>
                                 <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-600 text-white">
-                                    Tabel &amp; Upload 1
+                                    Tabel &amp; Tempel 1
                                 </span>
                                 <h4 class="text-sm font-extrabold text-blue-950 mt-1">
-                                    SCREENSHOT PAKET PENYEDIA (KOLOM 7)
+                                    DATA PAKET PENYEDIA (KOLOM 7)
                                 </h4>
                             </div>
                             <button type="button" onclick="applyScanResult('PENYEDIA')"
-                                class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition">
+                                class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition cursor-pointer">
                                 Terapkan Penyedia
                             </button>
                         </div>
 
-                        <label class="block cursor-pointer rounded-xl border-2 border-dashed border-blue-300 bg-white hover:bg-blue-50/50 p-3 text-center transition">
-                            <input id="fileInputPenyedia" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'PENYEDIA')">
-                            <div class="text-xs font-bold text-blue-700">
-                                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Klik Upload Screenshot Rekap Penyedia
+                        <div class="space-y-1.5" onfocusin="setActivePasteTarget('PENYEDIA')" onpointerdown="setActivePasteTarget('PENYEDIA')">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="pastePenyediaText" class="text-[11px] font-bold text-blue-800">
+                                    <i class="fa-solid fa-table mr-1"></i> Tabel Tempel RUP Penyedia (No • Nama Paket • Pagu • Metode • Sumber Dana • Kode RUP • Waktu):
+                                </label>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button type="button" onclick="addManualTableRow('PENYEDIA')" class="text-[10px] font-bold text-blue-700 hover:text-blue-900 cursor-pointer">
+                                        + Baris
+                                    </button>
+                                    <button type="button" onclick="clearPasteArea('PENYEDIA')" class="text-[10px] font-bold text-slate-500 hover:text-rose-600 cursor-pointer">
+                                        Bersihkan
+                                    </button>
+                                </div>
                             </div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Mendukung PNG, JPG, atau paste gambar (Ctrl+V)</div>
-                        </label>
-
-                        <div id="statusPenyedia" class="text-[11px] font-semibold text-slate-600 bg-white rounded-xl px-3 py-2 border border-blue-100">
-                            Menunggu upload atau input nominal Paket Penyedia.
+                            <div class="rounded-xl border border-blue-300 bg-white overflow-hidden">
+                                <div class="max-h-48 overflow-auto">
+                                    <table class="w-full border-collapse text-[10px]">
+                                        <thead class="sticky top-0 z-10 bg-rose-600 text-white font-bold">
+                                            <tr>
+                                                <th class="px-1.5 py-1.5 border-r border-rose-500 text-center w-9">No</th>
+                                                <th class="px-2 py-1.5 border-r border-rose-500 text-left min-w-[140px]">Nama Paket</th>
+                                                <th class="px-2 py-1.5 border-r border-rose-500 text-right min-w-[85px]">Pagu (Rp.)</th>
+                                                <th class="px-1.5 py-1.5 border-r border-rose-500 text-left">Metode Pemilihan Penyedia</th>
+                                                <th class="px-1.5 py-1.5 border-r border-rose-500 text-left">Sumber Dana</th>
+                                                <th class="px-1.5 py-1.5 border-r border-rose-500 text-center">Kode RUP</th>
+                                                <th class="px-1.5 py-1.5 text-left">Waktu Pemilihan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tableBodyPenyedia" onclick="setActivePasteTarget('PENYEDIA')" class="divide-y divide-slate-200">
+                                            <tr>
+                                                <td colspan="7" class="px-2 py-4 text-center text-slate-400">
+                                                    Klik di sini lalu tekan <strong>Ctrl+V</strong> untuk menempel tabel RUP PENYEDIA...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="border-t border-blue-200 bg-blue-50/40 px-2 py-1">
+                                    <textarea id="pastePenyediaText" rows="1" oninput="parsePastedSirupText('PENYEDIA')" onfocus="setActivePasteTarget('PENYEDIA')" onclick="setActivePasteTarget('PENYEDIA')"
+                                        placeholder="Atau tempel teks / daftar nominal di sini (Ctrl+V)..."
+                                        class="w-full resize-none bg-transparent text-[10px] font-mono text-slate-700 placeholder-slate-400 focus:outline-none"></textarea>
+                                </div>
+                            </div>
                         </div>
 
-                        <img id="previewPenyedia" alt="Preview Screenshot Penyedia" class="hidden w-full max-h-40 object-contain rounded-xl border border-blue-200 bg-white">
+                        <div id="statusPenyedia" class="text-[11px] font-semibold text-slate-600 bg-white rounded-xl px-3 py-2 border border-blue-100">
+                            Tempel hasil copy tabel SIRUP atau daftar nominal Paket Penyedia di kotak atas.
+                        </div>
 
                         <div class="overflow-x-auto rounded-xl border border-blue-200 bg-white">
                             <table class="w-full text-xs">
@@ -583,7 +427,7 @@
                                         <td id="oldPenyediaVal" class="px-2.5 py-1.5 text-right font-mono font-semibold text-slate-700">Rp 0</td>
                                     </tr>
                                     <tr>
-                                        <td class="px-2.5 py-1.5 font-semibold text-blue-900">Hasil Screenshot Penyedia</td>
+                                        <td class="px-2.5 py-1.5 font-semibold text-blue-900">Hasil Hitung Tempel Penyedia</td>
                                         <td class="px-2.5 py-1.5 text-right">
                                             <input id="ocrPenyediaInput" type="number" step="1" oninput="updateScanPreviewSummary()"
                                                 class="w-full max-w-[180px] rounded-lg border border-blue-300 px-2 py-1 text-right font-mono font-bold text-blue-900 focus:outline-none focus:border-blue-600">
@@ -598,35 +442,71 @@
                         </div>
                     </div>
 
+                    <!-- TABEL TEMPEL 2: RUP SWAKELOLA -->
                     <div id="sectionSwakelola" class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/30 p-4 space-y-3">
                         <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
                             <div>
                                 <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-600 text-white">
-                                    Tabel &amp; Upload 2
+                                    Tabel &amp; Tempel 2
                                 </span>
                                 <h4 class="text-sm font-extrabold text-emerald-950 mt-1">
-                                    SCREENSHOT PAKET SWAKELOLA (KOLOM 8)
+                                    DATA PAKET SWAKELOLA (KOLOM 8)
                                 </h4>
                             </div>
                             <button type="button" onclick="applyScanResult('SWAKELOLA')"
-                                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition cursor-pointer">
                                 Terapkan Swakelola
                             </button>
                         </div>
 
-                        <label class="block cursor-pointer rounded-xl border-2 border-dashed border-emerald-300 bg-white hover:bg-emerald-50/50 p-3 text-center transition">
-                            <input id="fileInputSwakelola" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'SWAKELOLA')">
-                            <div class="text-xs font-bold text-emerald-700">
-                                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Klik Upload Screenshot Rekap Swakelola
+                        <div class="space-y-1.5" onfocusin="setActivePasteTarget('SWAKELOLA')" onpointerdown="setActivePasteTarget('SWAKELOLA')">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="pasteSwakelolaText" class="text-[11px] font-bold text-emerald-800">
+                                    <i class="fa-solid fa-table mr-1"></i> Tabel Tempel RUP Swakelola (No • Kegiatan • Paket • Pagu • Sumber Dana • Kode RUP • Waktu):
+                                </label>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button type="button" onclick="addManualTableRow('SWAKELOLA')" class="text-[10px] font-bold text-emerald-700 hover:text-emerald-900 cursor-pointer">
+                                        + Baris
+                                    </button>
+                                    <button type="button" onclick="clearPasteArea('SWAKELOLA')" class="text-[10px] font-bold text-slate-500 hover:text-rose-600 cursor-pointer">
+                                        Bersihkan
+                                    </button>
+                                </div>
                             </div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Mendukung PNG, JPG, atau paste gambar (Ctrl+V)</div>
-                        </label>
-
-                        <div id="statusSwakelola" class="text-[11px] font-semibold text-slate-600 bg-white rounded-xl px-3 py-2 border border-emerald-100">
-                            Menunggu upload atau input nominal Paket Swakelola.
+                            <div class="rounded-xl border border-emerald-300 bg-white overflow-hidden">
+                                <div class="max-h-48 overflow-auto">
+                                    <table class="w-full border-collapse text-[10px]">
+                                        <thead class="sticky top-0 z-10 bg-teal-800 text-white font-bold">
+                                            <tr>
+                                                <th class="px-1.5 py-1.5 border-r border-teal-700 text-center w-9">No</th>
+                                                <th class="px-1.5 py-1.5 border-r border-teal-700 text-left">Kegiatan</th>
+                                                <th class="px-2 py-1.5 border-r border-teal-700 text-left min-w-[130px]">Paket</th>
+                                                <th class="px-2 py-1.5 border-r border-teal-700 text-right min-w-[85px]">Pagu (Rp.)</th>
+                                                <th class="px-1.5 py-1.5 border-r border-teal-700 text-left">Sumber Dana</th>
+                                                <th class="px-1.5 py-1.5 border-r border-teal-700 text-center">Kode RUP</th>
+                                                <th class="px-1.5 py-1.5 text-left">Waktu</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tableBodySwakelola" onclick="setActivePasteTarget('SWAKELOLA')" class="divide-y divide-slate-200">
+                                            <tr>
+                                                <td colspan="7" class="px-2 py-4 text-center text-slate-400">
+                                                    Klik di sini lalu tekan <strong>Ctrl+V</strong> untuk menempel tabel RUP SWAKELOLA...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="border-t border-emerald-200 bg-emerald-50/40 px-2 py-1">
+                                    <textarea id="pasteSwakelolaText" rows="1" oninput="parsePastedSirupText('SWAKELOLA')" onfocus="setActivePasteTarget('SWAKELOLA')" onclick="setActivePasteTarget('SWAKELOLA')"
+                                        placeholder="Atau tempel teks / daftar nominal di sini (Ctrl+V)..."
+                                        class="w-full resize-none bg-transparent text-[10px] font-mono text-slate-700 placeholder-slate-400 focus:outline-none"></textarea>
+                                </div>
+                            </div>
                         </div>
 
-                        <img id="previewSwakelola" alt="Preview Screenshot Swakelola" class="hidden w-full max-h-40 object-contain rounded-xl border border-emerald-200 bg-white">
+                        <div id="statusSwakelola" class="text-[11px] font-semibold text-slate-600 bg-white rounded-xl px-3 py-2 border border-emerald-100">
+                            Tempel hasil copy tabel SIRUP atau daftar nominal Paket Swakelola di kotak atas.
+                        </div>
 
                         <div class="overflow-x-auto rounded-xl border border-emerald-200 bg-white">
                             <table class="w-full text-xs">
@@ -642,7 +522,7 @@
                                         <td id="oldSwakelolaVal" class="px-2.5 py-1.5 text-right font-mono font-semibold text-slate-700">Rp 0</td>
                                     </tr>
                                     <tr>
-                                        <td class="px-2.5 py-1.5 font-semibold text-emerald-900">Hasil Screenshot Swakelola</td>
+                                        <td class="px-2.5 py-1.5 font-semibold text-emerald-900">Hasil Hitung Tempel Swakelola</td>
                                         <td class="px-2.5 py-1.5 text-right">
                                             <input id="ocrSwakelolaInput" type="number" step="1" oninput="updateScanPreviewSummary()"
                                                 class="w-full max-w-[180px] rounded-lg border border-emerald-300 px-2 py-1 text-right font-mono font-bold text-emerald-900 focus:outline-none focus:border-emerald-600">
@@ -673,7 +553,7 @@
                     <i class="fa-solid fa-building-circle-plus text-emerald-400"></i>
                     <span>Tambah Satuan Kerja (SKPD)</span>
                 </h3>
-                <button type="button" onclick="closeAddSkpdModal()" class="text-slate-300 hover:text-white">
+                <button type="button" onclick="closeAddSkpdModal()" class="text-slate-300 hover:text-white cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -718,8 +598,8 @@
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeAddSkpdModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Simpan SKPD</button>
+                    <button type="button" onclick="closeAddSkpdModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">Simpan SKPD</button>
                 </div>
             </form>
         </div>
@@ -733,7 +613,7 @@
                     <i class="fa-solid fa-file-import text-amber-400"></i>
                     <span>Import Data Excel (.xlsx / .csv)</span>
                 </h3>
-                <button type="button" onclick="closeImportModal()" class="text-slate-300 hover:text-white">
+                <button type="button" onclick="closeImportModal()" class="text-slate-300 hover:text-white cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -744,7 +624,7 @@
                 <input id="excelImportInput" type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event)"
                     class="w-full rounded-xl border border-slate-300 p-2 text-xs">
                 <div class="flex justify-end">
-                    <button type="button" onclick="closeImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold">Tutup</button>
+                    <button type="button" onclick="closeImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Tutup</button>
                 </div>
             </div>
         </div>
@@ -758,7 +638,7 @@
                     <i class="fa-solid fa-box-archive text-indigo-400"></i>
                     <span>Rekap Pertahun &amp; Manajemen Arsip Data SIRUP</span>
                 </h3>
-                <button type="button" onclick="closeYearlyArchiveModal()" class="text-slate-300 hover:text-white text-lg p-1">
+                <button type="button" onclick="closeYearlyArchiveModal()" class="text-slate-300 hover:text-white text-lg p-1 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -787,11 +667,11 @@
                     </div>
                     <div class="md:col-span-5 flex flex-wrap gap-2 justify-start md:justify-end">
                         <button type="button" onclick="saveCurrentYearArchive()"
-                            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm transition flex items-center gap-1.5">
+                            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-floppy-disk"></i> Simpan Arsip Tahun Ini
                         </button>
                         <button type="button" onclick="exportArchiveBundleJson()"
-                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold shadow-sm transition flex items-center gap-1.5">
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-download"></i> Backup Arsip (.json)
                         </button>
                     </div>
@@ -815,31 +695,62 @@
         <span id="toastMessage"></span>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const STORAGE_KEY = 'REKAP_RUP_BATOLA_V1';
-        const ARCHIVE_STORAGE_KEY = 'REKAP_RUP_BATOLA_ARCHIVES_V1';
+        const STORAGE_KEY = 'REKAP_RUP_BATOLA_PREVIEW_V1';
+        const ARCHIVE_STORAGE_KEY = 'REKAP_RUP_BATOLA_PREVIEW_ARCHIVES_V1';
         let customLogoDataUrl = '';
         let currentScanRowIndex = null;
         let lastActivePasteTarget = 'PENYEDIA';
         let yearlyArchives = [];
-        const DEFAULT_SKPD_DATA = [];
-        let skpdRows = [];
 
-        function togglePasswordVisibility() {
-            const passInput = document.getElementById('cloudPassword');
-            const eyeIcon = document.getElementById('eyeIcon');
-            if (!passInput || !eyeIcon) return;
-            if (passInput.type === 'password') {
-                passInput.type = 'text';
-                eyeIcon.classList.remove('fa-eye');
-                eyeIcon.classList.add('fa-eye-slash');
-            } else {
-                passInput.type = 'password';
-                eyeIcon.classList.remove('fa-eye-slash');
-                eyeIcon.classList.add('fa-eye');
+        const DEFAULT_SKPD_DATA = [
+            {
+                no: 1,
+                name: 'SEKRETARIAT DAERAH KABUPATEN BARITO KUALA',
+                sipd: 32600000000,
+                pegawai: 14200000000,
+                transfer: 0,
+                penyedia: 14650000000,
+                swakelola: 2950000000,
+                penyediaSwakelola: 250000000,
+                aktif: 'TIDAK/ 25 November 2026'
+            },
+            {
+                no: 2,
+                name: 'DINAS PEKERJAAN UMUM DAN PENATAAN RUANG',
+                sipd: 84500000000,
+                pegawai: 12500000000,
+                transfer: 0,
+                penyedia: 64200000000,
+                swakelola: 6800000000,
+                penyediaSwakelola: 0,
+                aktif: 'TIDAK/ 25 November 2026'
+            },
+            {
+                no: 3,
+                name: 'INSPEKTORAT DAERAH KABUPATEN BARITO KUALA',
+                sipd: 8450000000,
+                pegawai: 5120000000,
+                transfer: 0,
+                penyedia: 1850000000,
+                swakelola: 1480000000,
+                penyediaSwakelola: 0,
+                aktif: 'TIDAK/ 25 November 2026'
+            },
+            {
+                no: 4,
+                name: 'DINAS KOMUNIKASI DAN INFORMATIKA KAB. BARITO KUALA',
+                sipd: 9750000000,
+                pegawai: 2850000000,
+                transfer: 0,
+                penyedia: 5400000000,
+                swakelola: 1500000000,
+                penyediaSwakelola: 0,
+                aktif: 'TIDAK/ 25 November 2026'
             }
-        }
+        ];
+
+        let skpdRows = [];
 
         function formatNum(val) {
             if (val === '' || val === null || val === undefined) return '0';
@@ -975,7 +886,6 @@
                     rows: skpdRows
                 };
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-                queueCloud();
             } catch (err) {
                 console.warn('Gagal menyimpan state:', err);
             }
@@ -995,7 +905,7 @@
                     if (parsed.logo) {
                         applyCustomLogo(parsed.logo);
                     }
-                    if (Array.isArray(parsed.rows)) {
+                    if (Array.isArray(parsed.rows) && parsed.rows.length > 0) {
                         skpdRows = parsed.rows;
                         return;
                     }
@@ -1004,22 +914,6 @@
                 console.warn('Gagal memuat state:', err);
             }
             skpdRows = DEFAULT_SKPD_DATA.map(r => ({ ...r }));
-        }
-
-        function clearSessionData() {
-            skpdRows = [];
-            yearlyArchives = [];
-            customLogoDataUrl = '';
-            const img = document.getElementById('customLogoImg');
-            const svg = document.getElementById('defaultSelidahSvg');
-            if (img && svg) {
-                img.removeAttribute('src');
-                img.classList.add('hidden');
-                svg.classList.remove('hidden');
-            }
-            localStorage.removeItem(STORAGE_KEY);
-            localStorage.removeItem(ARCHIVE_STORAGE_KEY);
-            renderTable();
         }
 
         function applyCustomLogo(dataUrl) {
@@ -1397,17 +1291,17 @@
                     <td class="px-2 py-2 text-center">
                         <div class="flex flex-col gap-1 items-center">
                             <div class="flex gap-1">
-                                <button type="button" onclick="openScanModal(${idx}, 'PENYEDIA')" title="Upload Screenshot Penyedia"
-                                    class="px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold">
+                                <button type="button" onclick="openScanModal(${idx}, 'PENYEDIA')" title="Tempel Tabel Penyedia"
+                                    class="px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold cursor-pointer">
                                     Penyedia
                                 </button>
-                                <button type="button" onclick="openScanModal(${idx}, 'SWAKELOLA')" title="Upload Screenshot Swakelola"
-                                    class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">
+                                <button type="button" onclick="openScanModal(${idx}, 'SWAKELOLA')" title="Tempel Tabel Swakelola"
+                                    class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold cursor-pointer">
                                     Swakelola
                                 </button>
                             </div>
                             <button type="button" onclick="deleteSkpd(${idx})" title="Hapus Baris SKPD"
-                                class="text-[10px] text-rose-600 hover:text-rose-800 font-semibold">
+                                class="text-[10px] text-rose-600 hover:text-rose-800 font-semibold cursor-pointer">
                                 <i class="fa-solid fa-trash-can"></i> Hapus
                             </button>
                         </div>
@@ -1489,7 +1383,7 @@
             skpdRows = DEFAULT_SKPD_DATA.map(r => ({ ...r }));
             saveState();
             renderTable();
-            showToast('Data awal dikosongkan. Silakan Tambah SKPD, Import Excel, atau muat arsip.');
+            showToast('Data contoh awal SKPD telah dimuat ulang.');
         }
 
         function openScanModal(rowIdx = null, focusType = 'BOTH') {
@@ -1534,14 +1428,12 @@
                 scanJobs[t]++;
                 scanBusy[t] = false;
                 const k = t === 'PENYEDIA' ? 'Penyedia' : 'Swakelola';
-                const im = document.getElementById('preview' + k);
-                if (im && im.src && im.src.startsWith('blob:')) URL.revokeObjectURL(im.src);
-                if (im) {
-                    im.removeAttribute('src');
-                    im.classList.add('hidden');
-                }
+                const ta = document.getElementById('paste' + k + 'Text');
+                if (ta) ta.value = '';
+                pastedTableRows[t] = [];
+                renderPastedSirupTable(t);
                 const st = document.getElementById('status' + k);
-                if (st) st.textContent = 'Menunggu upload atau input nominal.';
+                if (st) st.textContent = `Tempel hasil copy tabel SIRUP atau daftar nominal Paket ${k} di kotak atas.`;
             }
 
             const select = document.getElementById('scanSkpdSelect');
@@ -1606,116 +1498,291 @@
             `;
         }
 
-        function extractRupiahValuesFromOcrText(fullText) {
-            const lines = String(fullText || '').split(/\r?\n/);
-            const values = [];
+        var pastedTableRows = { PENYEDIA: [], SWAKELOLA: [] };
+
+        function renderPastedSirupTable(type) {
+            const suffix = type === 'PENYEDIA' ? 'Penyedia' : 'Swakelola';
+            const tbody = document.getElementById('tableBody' + suffix);
+            if (!tbody) return;
+
+            const rows = pastedTableRows[type] || [];
+            if (rows.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="px-2 py-4 text-center text-slate-400">
+                            Klik di sini lalu tekan <strong>Ctrl+V</strong> untuk menempel tabel RUP ${type}...
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = rows.map((r, i) => {
+                if (type === 'PENYEDIA') {
+                    return `
+                        <tr class="hover:bg-blue-50/50">
+                            <td class="px-1.5 py-1 border-r border-slate-200 text-center font-mono text-slate-600">${r.no || (i + 1)}</td>
+                            <td class="px-2 py-1 border-r border-slate-200 text-slate-800 leading-tight">${r.namaPaket || '-'}</td>
+                            <td class="px-2 py-1 border-r border-slate-200 text-right font-mono font-bold text-blue-900 whitespace-nowrap">
+                                <input type="text" value="${formatNum(r.pagu)}" onchange="updatePastedRowPagu('${type}', ${i}, this.value)"
+                                    class="w-24 text-right font-mono font-bold text-blue-900 bg-transparent border border-transparent hover:border-blue-300 focus:border-blue-600 focus:bg-white rounded px-1 py-0.5 focus:outline-none">
+                            </td>
+                            <td class="px-1.5 py-1 border-r border-slate-200 text-slate-600 whitespace-nowrap">${r.metode || '-'}</td>
+                            <td class="px-1.5 py-1 border-r border-slate-200 text-slate-600 whitespace-nowrap">${r.sumberDana || '-'}</td>
+                            <td class="px-1.5 py-1 border-r border-slate-200 text-center font-mono text-slate-500 whitespace-nowrap">${r.kodeRup || '-'}</td>
+                            <td class="px-1.5 py-1 text-slate-600 whitespace-nowrap">${r.waktu || '-'}</td>
+                        </tr>
+                    `;
+                } else {
+                    return `
+                        <tr class="hover:bg-emerald-50/50">
+                            <td class="px-1.5 py-1 border-r border-slate-200 text-center font-mono text-slate-600">${r.no || (i + 1)}</td>
+                            <td class="px-1.5 py-1 border-r border-slate-200 text-slate-700 leading-tight">${r.kegiatan || '-'}</td>
+                            <td class="px-2 py-1 border-r border-slate-200 text-slate-800 leading-tight">${r.paket || '-'}</td>
+                            <td class="px-2 py-1 border-r border-slate-200 text-right font-mono font-bold text-emerald-900 whitespace-nowrap">
+                                <input type="text" value="${formatNum(r.pagu)}" onchange="updatePastedRowPagu('${type}', ${i}, this.value)"
+                                    class="w-24 text-right font-mono font-bold text-emerald-900 bg-transparent border border-transparent hover:border-emerald-300 focus:border-emerald-600 focus:bg-white rounded px-1 py-0.5 focus:outline-none">
+                            </td>
+                            <td class="px-1.5 py-1 border-r border-slate-200 text-slate-600 whitespace-nowrap">${r.sumberDana || '-'}</td>
+                            <td class="px-1.5 py-1 border-r border-slate-200 text-center font-mono text-slate-500 whitespace-nowrap">${r.kodeRup || '-'}</td>
+                            <td class="px-1.5 py-1 text-slate-600 whitespace-nowrap">${r.waktu || '-'}</td>
+                        </tr>
+                    `;
+                }
+            }).join('');
+        }
+
+        function recalcFromPastedTable(type) {
+            const suffix = type === 'PENYEDIA' ? 'Penyedia' : 'Swakelola';
+            const status = document.getElementById('status' + suffix);
+            const input = document.getElementById('ocr' + suffix + 'Input');
+            const row = skpdRows[currentScanRowIndex];
+            if (!status || !input || !row) return;
+
+            const rows = pastedTableRows[type] || [];
+            if (rows.length === 0) {
+                input.value = String(Math.round(Number(type === 'PENYEDIA' ? row.penyedia : row.swakelola) || 0));
+                status.textContent = `Tempel hasil copy tabel SIRUP atau daftar nominal Paket ${suffix} di kotak atas.`;
+                updateScanPreviewSummary();
+                return;
+            }
+
+            const total = rows.reduce((acc, item) => acc + (Number(item.pagu) || 0), 0);
+            input.value = String(total);
+            status.innerHTML = `<span class="text-emerald-700"><i class="fa-solid fa-circle-check"></i> <strong>${rows.length}</strong> baris pada tabel ${suffix} &rarr; Total Pagu: <strong class="font-mono">${formatRp(total)}</strong></span>`;
+            updateScanPreviewSummary();
+        }
+
+        function updatePastedRowPagu(type, index, rawVal) {
+            if (!pastedTableRows[type] || !pastedTableRows[type][index]) return;
+            pastedTableRows[type][index].pagu = parseNum(rawVal);
+            renderPastedSirupTable(type);
+            recalcFromPastedTable(type);
+        }
+
+        function addManualTableRow(type) {
+            const nextNo = (pastedTableRows[type]?.length || 0) + 1;
+            if (type === 'PENYEDIA') {
+                pastedTableRows.PENYEDIA.push({
+                    no: String(nextNo),
+                    namaPaket: 'Paket Penyedia Tambahan',
+                    pagu: 0,
+                    metode: 'E-Purchasing',
+                    sumberDana: 'APBD',
+                    kodeRup: 'RUP-' + (40000000 + nextNo),
+                    waktu: 'Nov 2026'
+                });
+            } else {
+                pastedTableRows.SWAKELOLA.push({
+                    no: String(nextNo),
+                    kegiatan: 'Kegiatan Swakelola',
+                    paket: 'Paket Swakelola Tambahan',
+                    pagu: 0,
+                    sumberDana: 'APBD',
+                    kodeRup: 'RUP-' + (50000000 + nextNo),
+                    waktu: 'Nov 2026'
+                });
+            }
+            renderPastedSirupTable(type);
+            recalcFromPastedTable(type);
+        }
+
+        function clearPasteArea(type) {
+            const suffix = type === 'PENYEDIA' ? 'Penyedia' : 'Swakelola';
+            const ta = document.getElementById('paste' + suffix + 'Text');
+            if (ta) ta.value = '';
+            pastedTableRows[type] = [];
+            renderPastedSirupTable(type);
+            recalcFromPastedTable(type);
+        }
+
+        function parsePastedSirupText(type) {
+            const suffix = type === 'PENYEDIA' ? 'Penyedia' : 'Swakelola';
+            const ta = document.getElementById('paste' + suffix + 'Text');
+            const status = document.getElementById('status' + suffix);
+            const row = skpdRows[currentScanRowIndex];
+            if (!ta || !status || !row) return;
+
+            const rawText = ta.value || '';
+            if (!rawText.trim()) {
+                pastedTableRows[type] = [];
+                renderPastedSirupTable(type);
+                recalcFromPastedTable(type);
+                return;
+            }
+
+            const lines = rawText.split(/\r?\n/);
+            const parsedRows = [];
 
             for (const line of lines) {
-                if (/menampilkan\s+\d+\s+sampai\s+\d+/i.test(line)) continue;
-                const matches = line.match(/(?:rp\.?\s*)?\d{1,3}(?:[.,]\d{3})+(?:,\d{1,2})?/gi) || [];
-                for (const m of matches) {
-                    const val = parseNum(m);
+                const cleanLine = line.trim();
+                if (!cleanLine) continue;
+                if (/menampilkan\s+\d+\s+sampai\s+\d+/i.test(cleanLine)) continue;
+                if (/^(no\b|kegiatan\b|nama paket\b|paket\b|pagu\b|total\b)/i.test(cleanLine) && !/\d{1,3}(?:[.,]\d{3})+/.test(cleanLine)) continue;
+
+                if (cleanLine.includes('\t')) {
+                    const cols = cleanLine.split('\t').map(c => c.trim());
+                    let paguVal = 0;
+                    let paguColIdx = -1;
+
+                    for (let cIdx = 0; cIdx < cols.length; cIdx++) {
+                        const col = cols[cIdx];
+                        if (/^(?:rp\.?\s*)?\d{1,3}(?:[.,]\d{3})+(?:,\d{1,2})?$/i.test(col)) {
+                            const val = parseNum(col);
+                            if (val > 0 && Number.isSafeInteger(val)) {
+                                paguVal = val;
+                                paguColIdx = cIdx;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (paguColIdx !== -1) {
+                        if (type === 'PENYEDIA') {
+                            parsedRows.push({
+                                no: cols[0] || String(parsedRows.length + 1),
+                                namaPaket: cols[1] || '',
+                                pagu: paguVal,
+                                metode: cols[paguColIdx + 1] || '',
+                                sumberDana: cols[paguColIdx + 2] || '',
+                                kodeRup: cols[paguColIdx + 3] || '',
+                                waktu: cols[paguColIdx + 4] || ''
+                            });
+                        } else {
+                            parsedRows.push({
+                                no: cols[0] || String(parsedRows.length + 1),
+                                kegiatan: cols[1] || '',
+                                paket: cols[2] || '',
+                                pagu: paguVal,
+                                sumberDana: cols[paguColIdx + 1] || '',
+                                kodeRup: cols[paguColIdx + 2] || '',
+                                waktu: cols[paguColIdx + 3] || ''
+                            });
+                        }
+                        continue;
+                    }
+                }
+
+                const formattedMatches = cleanLine.match(/(?:rp\.?\s*)?\d{1,3}(?:[.,]\d{3})+(?:,\d{1,2})?/gi);
+                if (formattedMatches && formattedMatches.length > 0) {
+                    const val = parseNum(formattedMatches[0]);
+                    if (val > 0 && Number.isSafeInteger(val)) {
+                        if (type === 'PENYEDIA') {
+                            parsedRows.push({
+                                no: String(parsedRows.length + 1),
+                                namaPaket: cleanLine.replace(formattedMatches[0], '').trim(),
+                                pagu: val,
+                                metode: '',
+                                sumberDana: '',
+                                kodeRup: '',
+                                waktu: ''
+                            });
+                        } else {
+                            parsedRows.push({
+                                no: String(parsedRows.length + 1),
+                                kegiatan: '',
+                                paket: cleanLine.replace(formattedMatches[0], '').trim(),
+                                pagu: val,
+                                sumberDana: '',
+                                kodeRup: '',
+                                waktu: ''
+                            });
+                        }
+                    }
+                } else if (/^\d+$/.test(cleanLine)) {
+                    const val = parseNum(cleanLine);
                     if (val >= 1000 && Number.isSafeInteger(val)) {
-                        values.push(val);
+                        if (type === 'PENYEDIA') {
+                            parsedRows.push({
+                                no: String(parsedRows.length + 1),
+                                namaPaket: 'Nominal Tempel',
+                                pagu: val,
+                                metode: '',
+                                sumberDana: '',
+                                kodeRup: '',
+                                waktu: ''
+                            });
+                        } else {
+                            parsedRows.push({
+                                no: String(parsedRows.length + 1),
+                                kegiatan: '',
+                                paket: 'Nominal Tempel',
+                                pagu: val,
+                                sumberDana: '',
+                                kodeRup: '',
+                                waktu: ''
+                            });
+                        }
                     }
                 }
             }
-            return values;
-        }
 
-        function handleImageUpload(event, type) {
-            const file = event.target?.files?.[0];
-            if (event.target) event.target.value = '';
-            if (file) {
-                lastActivePasteTarget = type;
-                processScreenshotFile(file, type);
+            pastedTableRows[type] = parsedRows;
+            renderPastedSirupTable(type);
+
+            if (parsedRows.length === 0) {
+                status.innerHTML = '<span class="text-amber-700"><i class="fa-solid fa-triangle-exclamation"></i> Belum ditemukan nominal pagu pada data yang ditempel. Pastikan kolom Pagu (Rp.) ikut tersalin.</span>';
+                updateScanPreviewSummary();
+            } else {
+                recalcFromPastedTable(type);
+            }
+        }
+        function setActivePasteTarget(target) {
+            if (target === 'PENYEDIA' || target === 'SWAKELOLA') {
+                lastActivePasteTarget = target;
             }
         }
 
-        async function processScreenshotFile(file, type) {
-            const suffix = type === 'PENYEDIA' ? 'Penyedia' : 'Swakelola';
-            const status = document.getElementById('status' + suffix);
-            const preview = document.getElementById('preview' + suffix);
-            const input = document.getElementById('ocr' + suffix + 'Input');
-
-            const job = ++scanJobs[type];
-            const rowIndex = currentScanRowIndex;
-            const active = () => scanJobs[type] === job && currentScanRowIndex === rowIndex;
-
-            scanBusy[type] = true;
-            status.textContent = 'Memuat gambar & menjalankan OCR...';
-
-            let worker = null;
-            const url = URL.createObjectURL(file);
-
-            try {
-                const img = new Image();
-                img.src = url;
-                await img.decode();
-                if (!active()) return;
-
-                preview.src = img.src;
-                preview.classList.remove('hidden');
-
-                if (!window.Tesseract) {
-                    throw new Error('Pustaka Tesseract.js belum termuat. Periksa koneksi internet lalu coba lagi.');
-                }
-
-                worker = await Tesseract.createWorker('ind+eng').catch(() => Tesseract.createWorker('eng'));
-                await worker.setParameters({ tessedit_pageseg_mode: '6' });
-
-                const W = img.naturalWidth;
-                const H = img.naturalHeight;
-                const canvas = document.createElement('canvas');
-                const scale = W < 1200 ? 2 : 1.5;
-                canvas.width = Math.round(W * scale);
-                canvas.height = Math.round(H * scale);
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-                status.textContent = 'Membaca teks & nominal pada screenshot...';
-                const ocrRes = await worker.recognize(canvas);
-                if (!active()) return;
-
-                const text = ocrRes?.data?.text || '';
-                const vals = extractRupiahValuesFromOcrText(text);
-
-                if (vals.length === 0) {
-                    status.textContent = 'Tidak ada nominal ribuan yang terbaca otomatis. Silakan isi/koreksi nominal secara manual di kolom di bawah.';
-                } else {
-                    const total = vals.reduce((acc, v) => acc + v, 0);
-                    input.value = String(total);
-                    status.textContent = `Terbaca ${vals.length} nominal (Total: ${formatRp(total)}). Silakan periksa angka sebelum klik Terapkan.`;
-                }
-            } catch (err) {
-                if (active()) {
-                    status.textContent = 'OCR gagal otomatis: ' + (err?.message || err) + ' — Anda tetap bisa mengisi nominal manual di kolom di bawah.';
-                }
-            } finally {
-                if (worker) {
-                    try { await worker.terminate(); } catch (_) {}
-                }
-                if (active()) {
-                    scanBusy[type] = false;
-                    updateScanPreviewSummary();
-                }
+        function resolvePasteTargetFromEvent(event) {
+            const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+            for (const el of path) {
+                if (el && el.id === 'sectionSwakelola') return 'SWAKELOLA';
+                if (el && el.id === 'sectionPenyedia') return 'PENYEDIA';
             }
+            const active = document.activeElement;
+            if (active?.closest?.('#sectionSwakelola')) return 'SWAKELOLA';
+            if (active?.closest?.('#sectionPenyedia')) return 'PENYEDIA';
+            return lastActivePasteTarget === 'SWAKELOLA' ? 'SWAKELOLA' : 'PENYEDIA';
         }
 
         document.addEventListener('paste', (event) => {
             const modal = document.getElementById('scanModal');
             if (!modal || modal.classList.contains('hidden')) return;
-            const items = event.clipboardData?.items || [];
-            for (const item of items) {
-                if (item.type.startsWith('image/')) {
-                    const file = item.getAsFile();
-                    if (file) {
-                        processScreenshotFile(file, lastActivePasteTarget);
-                        showToast(`Screenshot ditempel ke tabel ${lastActivePasteTarget}.`);
-                    }
-                    break;
+            const activeEl = document.activeElement;
+            if (activeEl && activeEl.tagName === 'INPUT') {
+                return;
+            }
+            const text = event.clipboardData?.getData('text/plain');
+            if (text && text.trim()) {
+                event.preventDefault();
+                const targetType = resolvePasteTargetFromEvent(event);
+                setActivePasteTarget(targetType);
+                const suffix = targetType === 'PENYEDIA' ? 'Penyedia' : 'Swakelola';
+                const ta = document.getElementById('paste' + suffix + 'Text');
+                if (ta) {
+                    ta.value = text;
+                    parsePastedSirupText(targetType);
+                    showToast(`Data tabel ditempel ke tabel ${suffix} saja.`);
                 }
             }
         });
@@ -1723,25 +1790,33 @@
         function simulateScan(targetType) {
             const row = skpdRows[currentScanRowIndex];
             if (!row) return;
-            const m = computeMetrics(row);
             if (targetType === 'PENYEDIA') {
-                const targetPenyedia = Math.max(0, m.paguPengadaan - (Number(row.swakelola) || 0) - (Number(row.penyediaSwakelola) || 0));
-                document.getElementById('ocrPenyediaInput').value = targetPenyedia;
-                document.getElementById('statusPenyedia').innerHTML =
-                    `<span class="text-blue-700"><i class="fa-solid fa-wand-magic-sparkles"></i> Simulasi membaca Pagu Penyedia: <strong>${formatRp(targetPenyedia)}</strong></span>`;
+                const tsvPenyedia = [
+                    '1\tBelanja Modal Peralatan dan Mesin - Komputer / PC\t1.250.000.000\tE-Purchasing\tAPBD\t48201101\tJan - Nov 2026',
+                    '2\tBelanja Jasa Konsultansi Konstruksi Perencanaan\t650.000.000\tSeleksi\tAPBD\t48201108\tFeb - Sep 2026'
+                ].join('\n');
+                const ta = document.getElementById('pastePenyediaText');
+                if (ta) ta.value = tsvPenyedia;
+                setActivePasteTarget('PENYEDIA');
+                parsePastedSirupText('PENYEDIA');
+                showToast('Contoh tabel RUP Penyedia (format tab) dimuat tanpa mengubah Swakelola.');
             } else {
-                const targetSwakelola = Math.max(0, m.paguPengadaan - (Number(row.penyedia) || 0) - (Number(row.penyediaSwakelola) || 0));
-                document.getElementById('ocrSwakelolaInput').value = targetSwakelola;
-                document.getElementById('statusSwakelola').innerHTML =
-                    `<span class="text-emerald-700"><i class="fa-solid fa-wand-magic-sparkles"></i> Simulasi membaca Pagu Swakelola: <strong>${formatRp(targetSwakelola)}</strong></span>`;
+                const tsvSwakelola = [
+                    '1\tKoordinasi dan Penyusunan Laporan Capaian Kinerja\tSwakelola Tipe I - Tim Sekretariat\t850.000.000\tAPBD\t48202201\tJan - Des 2026',
+                    '2\tFasilitasi Monitoring dan Evaluasi Pengadaan\tSwakelola Tipe I - Kelompok Kerja\t520.000.000\tAPBD\t48202209\tMar - Nov 2026'
+                ].join('\n');
+                const ta = document.getElementById('pasteSwakelolaText');
+                if (ta) ta.value = tsvSwakelola;
+                setActivePasteTarget('SWAKELOLA');
+                parsePastedSirupText('SWAKELOLA');
+                showToast('Contoh tabel RUP Swakelola (format tab) dimuat tanpa mengubah Penyedia.');
             }
-            updateScanPreviewSummary();
         }
 
         function applyScanResult(mode) {
             for (const t of (mode === 'BOTH' ? ['PENYEDIA', 'SWAKELOLA'] : [mode])) {
                 if (scanBusy[t]) {
-                    showToast('Proses OCR masih berjalan, tunggu sebentar.');
+                    showToast('Proses sedang berjalan, tunggu sebentar.');
                     return;
                 }
                 const v = document.getElementById(t === 'PENYEDIA' ? 'ocrPenyediaInput' : 'ocrSwakelolaInput')?.value ?? '';
@@ -2040,11 +2115,6 @@
             showToast('File Excel (.xlsx) berhasil diunduh.');
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderTable();
-            initCloud();
-        });
-
         function getActiveYear() {
             const dateStr = (document.getElementById('docDateInput')?.value || '').trim();
             const match = dateStr.match(/\b(20\d{2})\b/);
@@ -2087,7 +2157,6 @@
         function saveArchives() {
             try {
                 localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(yearlyArchives));
-                queueCloud();
             } catch (err) {
                 console.warn('Gagal menyimpan arsip tahunan:', err);
             }
@@ -2239,11 +2308,11 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
                             <button type="button" onclick="restoreArchive('${item.id}')"
-                                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition cursor-pointer">
                                 <i class="fa-solid fa-folder-open"></i> Buka / Muat
                             </button>
                             <button type="button" onclick="deleteArchive('${item.id}')"
-                                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition">
+                                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition cursor-pointer">
                                 <i class="fa-solid fa-trash-can"></i> Hapus
                             </button>
                         </div>
@@ -2251,180 +2320,11 @@
                 `;
             }).join('');
         }
-    </script>
 
-    <script>
-        const cloud = window.supabase?.createClient('https://exuxwgcnhuwsokyuoefk.supabase.co', 'sb_publishable_8Yi4u1GURXdl8CyoSNKK7A_0LC7UjH9');
-        let cloudReady = false, timer, dirty = false, busy = false, revision = null;
-        
-        const statusCloud = (t, isError = false) => {
-            const el = document.getElementById('cloudStatus');
-            const loginBadge = document.getElementById('loginStatusBadge');
-            if (el) el.textContent = t;
-            if (loginBadge) {
-                loginBadge.textContent = t;
-                loginBadge.className = isError ? 'font-bold text-rose-400' : 'font-bold text-emerald-300';
-            }
-        };
-
-        function setWorkspaceLocked(locked) {
-            const ws = document.getElementById('appWorkspace');
-            const loginScreen = document.getElementById('loginScreen');
-            if (ws) {
-                ws.inert = locked;
-                ws.classList.toggle('hidden', locked);
-            }
-            if (loginScreen) {
-                loginScreen.classList.toggle('hidden', !locked);
-            }
-        }
-
-        function snapshotCloud() {
-            return {
-                state: {
-                    title: document.getElementById('docTitleInput').value,
-                    date: document.getElementById('docDateInput').value,
-                    logo: customLogoDataUrl || '',
-                    rows: skpdRows
-                },
-                archives: yearlyArchives
-            };
-        }
-
-        async function pullCloud() {
-            const { data, error } = await cloud.from('rup_data').select('data,updated_at').eq('id', 'main').maybeSingle();
-            if (error) throw error;
-            revision = data?.updated_at || null;
-            if (data) {
-                if (!Array.isArray(data.data?.state?.rows)) throw new Error('Format data online tidak sesuai');
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(data.data.state));
-                localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(data.data.archives || []));
-                loadState();
-                loadArchives();
-                renderTable();
-            } else {
-                if (!confirm('Database masih kosong. Unggah data lokal dari perangkat ini sebagai data awal?')) {
-                    throw new Error('Inisialisasi dibatalkan');
-                }
-                const r = await cloud.from('rup_data').insert({ id: 'main', data: snapshotCloud() }).select('updated_at').single();
-                if (r.error) throw r.error;
-                revision = r.data.updated_at;
-                loadState();
-                loadArchives();
-                renderTable();
-            }
-        }
-
-        async function initCloud() {
-            setWorkspaceLocked(true);
-            if (!cloud) {
-                statusCloud('SDK gagal dimuat. Muat ulang halaman.', true);
-                return;
-            }
-            try {
-                const { data } = await cloud.auth.getSession();
-                if (data.session) {
-                    await startCloud();
-                } else {
-                    clearSessionData();
-                    statusCloud('Siap • Silakan login admin');
-                }
-            } catch (e) {
-                clearSessionData();
-                statusCloud(e.message, true);
-            }
-        }
-
-        async function startCloud() {
-            cloudReady = false;
-            setWorkspaceLocked(true);
-            await pullCloud();
-            cloudReady = true;
-            setWorkspaceLocked(false);
-            statusCloud('Online • data tersinkron');
-        }
-
-        async function loginCloud(e) {
-            e.preventDefault();
-            const btn = document.getElementById('loginSubmitBtn');
-            const origHtml = btn ? btn.innerHTML : '';
-            try {
-                if (btn) {
-                    btn.disabled = true;
-                    btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>MEMVERIFIKASI AKUN...</span>';
-                }
-                statusCloud('Menghubungkan ke server...');
-                const { error } = await cloud.auth.signInWithPassword({
-                    email: document.getElementById('cloudEmail').value,
-                    password: document.getElementById('cloudPassword').value
-                });
-                document.getElementById('cloudPassword').value = '';
-                if (error) throw error;
-                await startCloud();
-                showToast('Selamat datang! Berhasil masuk ke Dashboard RUP.');
-            } catch (e) {
-                statusCloud(e.message, true);
-            } finally {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = origHtml;
-                }
-            }
-        }
-
-        function queueCloud() {
-            if (!cloudReady) return;
-            dirty = true;
-            statusCloud('Perubahan belum tersimpan...');
-            clearTimeout(timer);
-            timer = setTimeout(pushCloud, 700);
-        }
-
-        async function pushCloud() {
-            if (!cloudReady || busy || !dirty) return;
-            busy = true;
-            dirty = false;
-            try {
-                const next = new Date().toISOString();
-                const r = await cloud.from('rup_data')
-                    .update({ data: snapshotCloud(), updated_at: next })
-                    .eq('id', 'main')
-                    .eq('updated_at', revision)
-                    .select('updated_at')
-                    .maybeSingle();
-                if (r.error) throw r.error;
-                if (!r.data) throw new Error('Data berubah di perangkat lain. Cadangkan data lokal sebelum memuat ulang.');
-                revision = r.data.updated_at;
-                statusCloud('Online • tersimpan');
-            } catch (e) {
-                dirty = true;
-                statusCloud('Gagal simpan: ' + e.message, true);
-            } finally {
-                busy = false;
-            }
-            if (dirty) queueCloud();
-        }
-
-        async function logoutCloud() {
-            if (dirty || busy) {
-                alert('Tunggu penyimpanan selesai atau cadangkan data.');
-                return;
-            }
-            cloudReady = false;
-            clearTimeout(timer);
-            try {
-                if (cloud) await cloud.auth.signOut();
-            } catch (_) {}
-            clearSessionData();
-            setWorkspaceLocked(true);
-            statusCloud('Anda telah keluar • Silakan login admin');
-        }
-
-        window.addEventListener('beforeunload', e => {
-            if (dirty || busy) {
-                e.preventDefault();
-                e.returnValue = '';
-            }
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            loadArchives();
+            renderTable();
         });
     </script>
 </body>
